@@ -1,111 +1,202 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
+@layer base {
+  .theme {
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
   }
-}
-
-@media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    /* AWS-inspired cloud blue-cyan palette for light mode */
+    --background: oklch(0.99 0.002 240);
+    --foreground: oklch(0.12 0.015 240);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.12 0.015 240);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.12 0.015 240);
+    --primary: oklch(0.52 0.22 255);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.94 0.02 240);
+    --secondary-foreground: oklch(0.22 0.02 240);
+    --muted: oklch(0.95 0.01 240);
+    --muted-foreground: oklch(0.50 0.015 240);
+    --accent: oklch(0.60 0.20 200);
+    --accent-foreground: oklch(0.99 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.88 0.01 240);
+    --input: oklch(0.88 0.01 240);
+    --ring: oklch(0.52 0.22 255);
+    --chart-1: oklch(0.52 0.22 255);
+    --chart-2: oklch(0.60 0.20 200);
+    --chart-3: oklch(0.55 0.18 280);
+    --chart-4: oklch(0.65 0.20 160);
+    --chart-5: oklch(0.50 0.20 320);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.97 0.01 240);
+    --sidebar-foreground: oklch(0.12 0.015 240);
+    --sidebar-primary: oklch(0.52 0.22 255);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.94 0.02 240);
+    --sidebar-accent-foreground: oklch(0.22 0.02 240);
+    --sidebar-border: oklch(0.88 0.01 240);
+    --sidebar-ring: oklch(0.52 0.22 255);
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+  .dark {
+    /* Deep navy/dark with AWS-inspired accents */
+    --background: oklch(0.10 0.018 240);
+    --foreground: oklch(0.96 0.005 240);
+    --card: oklch(0.14 0.018 240);
+    --card-foreground: oklch(0.96 0.005 240);
+    --popover: oklch(0.14 0.018 240);
+    --popover-foreground: oklch(0.96 0.005 240);
+    --primary: oklch(0.65 0.22 255);
+    --primary-foreground: oklch(0.10 0.018 240);
+    --secondary: oklch(0.18 0.018 240);
+    --secondary-foreground: oklch(0.96 0.005 240);
+    --muted: oklch(0.18 0.015 240);
+    --muted-foreground: oklch(0.60 0.01 240);
+    --accent: oklch(0.68 0.20 200);
+    --accent-foreground: oklch(0.10 0.018 240);
+    --destructive: oklch(0.65 0.22 27.325);
+    --border: oklch(1 0 0 / 8%);
+    --input: oklch(1 0 0 / 12%);
+    --ring: oklch(0.65 0.22 255);
+    --chart-1: oklch(0.65 0.22 255);
+    --chart-2: oklch(0.68 0.20 200);
+    --chart-3: oklch(0.62 0.20 280);
+    --chart-4: oklch(0.68 0.20 160);
+    --chart-5: oklch(0.60 0.20 320);
+    --sidebar: oklch(0.14 0.018 240);
+    --sidebar-foreground: oklch(0.96 0.005 240);
+    --sidebar-primary: oklch(0.65 0.22 255);
+    --sidebar-primary-foreground: oklch(0.10 0.018 240);
+    --sidebar-accent: oklch(0.18 0.018 240);
+    --sidebar-accent-foreground: oklch(0.96 0.005 240);
+    --sidebar-border: oklch(1 0 0 / 8%);
+    --sidebar-ring: oklch(0.65 0.22 255)
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
   }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.52 0.22 255 / 40%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.52 0.22 255 / 70%);
 }
 
-body {
-  margin: 0;
+/* Glow utilities */
+.glow-blue {
+  box-shadow: 0 0 20px oklch(0.65 0.22 255 / 30%), 0 0 40px oklch(0.65 0.22 255 / 15%);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px oklch(0.68 0.20 200 / 30%), 0 0 40px oklch(0.68 0.20 200 / 15%);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 40%, #06b6d4 80%, #8b5cf6 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: oklch(1 0 0 / 5%);
+  backdrop-filter: blur(16px);
+  border: 1px solid oklch(1 0 0 / 10%);
+}
+
+.dark .glass-card {
+  background: oklch(1 0 0 / 4%);
+  border: 1px solid oklch(1 0 0 / 8%);
+}
+
+/* Animated terminal cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Print Stylesheet for Resume Download */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
   }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  header,
+  footer,
+  button,
+  .no-print,
+  #contact form,
+  [aria-label="Toggle Dark/Light Mode"],
+  [aria-label="Toggle Navigation Menu"] {
+    display: none !important;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  #hero {
+    min-height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 20px !important;
+  }
+  #hero img {
+    display: none !important;
+  }
+  #about, #skills, #experience, #projects, #certifications, #education, #achievements, #contact {
+    page-break-inside: avoid;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  .card, .border {
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .text-primary {
+    color: #4f46e5 !important;
+  }
 }
