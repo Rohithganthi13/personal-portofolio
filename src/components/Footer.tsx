@@ -22,7 +22,7 @@ export default function Footer() {
           {/* Social Links */}
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com/rohithganthi"
+              href="https://github.com/Rohithganthi13"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border/60 hover:bg-muted hover:border-primary/30 text-foreground transition-all duration-200 text-xs font-medium"
@@ -32,7 +32,7 @@ export default function Footer() {
               GitHub
             </a>
             <a
-              href="https://linkedin.com/in/rohithganthi"
+              href="https://www.linkedin.com/in/rohit-ganthi/"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border/60 hover:bg-muted hover:border-primary/30 text-foreground transition-all duration-200 text-xs font-medium"
@@ -42,7 +42,7 @@ export default function Footer() {
               LinkedIn
             </a>
             <a
-              href="mailto:rohith.ganthi@gmail.com"
+              href="mailto:rohithganthi@gmail.com"
               className="flex items-center gap-2 px-3 py-2 rounded-xl border border-border/60 hover:bg-muted hover:border-primary/30 text-foreground transition-all duration-200 text-xs font-medium"
               aria-label="Send Email"
             >

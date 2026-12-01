@@ -125,7 +125,7 @@ export default function Hero() {
               className="flex items-center gap-3"
             >
               <a
-                href="https://github.com/rohithganthi"
+                href="https://github.com/Rohithganthi13"
                 target="_blank"
                 rel="noreferrer"
                 className="p-2.5 rounded-xl border border-border/60 bg-card hover:bg-primary/10 hover:border-primary/40 text-foreground hover:text-primary transition-all duration-200"
@@ -134,7 +134,7 @@ export default function Hero() {
                 <FiGithub className="w-5 h-5" />
               </a>
               <a
-                href="https://linkedin.com/in/rohithganthi"
+                href="https://www.linkedin.com/in/rohit-ganthi/"
                 target="_blank"
                 rel="noreferrer"
                 className="p-2.5 rounded-xl border border-border/60 bg-card hover:bg-primary/10 hover:border-primary/40 text-foreground hover:text-primary transition-all duration-200"
